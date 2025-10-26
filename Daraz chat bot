@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daraz Agents Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="bot-logo"></div>
+    <div>
+      <h2>Daraz Agents</h2>
+      <p>Your friendly shopping assistant 👗</p>
+    </div>
+  </div>
+
+  <div class="chat-window" id="chat-window"></div>
+
+  <div class="chat-input">
+    <input type="text" id="user-input" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f2f2f2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.chat-container {
+  width: 370px;
+  height: 620px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  background: #ff6600;
+  color: #fff;
+  padding: 12px;
+}
+
+.bot-logo {
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  border-radius: 50%;
+  margin-right: 12px;
+}
+
+.chat-window {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+}
+
+.message {
+  margin: 6px 0;
+  padding: 8px 12px;
+  border-radius: 15px;
+  max-width: 80%;
+}
+
+.user {
+  background: #ffefc7;
+  align-self: flex-end;
+}
+
+.bot {
+  background: #ff6600;
+  color: #fff;
+  align-self: flex-start;
+}
+
+.chat-input {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+}
+
+.chat-input button {
+  background: #ff6600;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+const chatWindow = document.getElementById('chat-window');
+const userInput = document.getElementById('user-input');
+
+function appendMessage(text, sender) {
+  const msg = document.createElement('div');
+  msg.classList.add('message', sender);
+  msg.innerHTML = text;
+  chatWindow.appendChild(msg);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+function sendMessage() {
+  const text = userInput.value.trim();
+  if (!text) return;
+  appendMessage(text, 'user');
+  userInput.value = '';
+  setTimeout(() => botReply(text), 500);
+}
+
+function botReply(input) {
+  input = input.toLowerCase();
+  let reply = "Hmm, I didn’t catch that 😅 — try asking about orders, returns, or new arrivals!";
+
+  if (input.includes("hi") || input.includes("hello") || input.includes("hey")) {
+    reply = "Hey there 👋! Welcome to Daraz Fashion — ready to shop something trendy today?";
+  } 
+  else if (input.includes("order") || input.includes("track")) {
+    reply = "Got it! 🚚 Your order #A12345 is on the way. Expected delivery: Today by 7 PM.";
+  } 
+  else if (input.includes("return") || input.includes("refund")) {
+    reply = "No worries 💁! Please share your order ID and we’ll help you with the return.";
+  } 
+  else if (input.includes("deal") || input.includes("discount") || input.includes("offer")) {
+    reply = "Yes! 🎉 Flat 40% off on men’s wear. Tap here 👉 <a href='#'>Shop Now</a>";
+  } 
+  else if (input.includes("dress") || input.includes("shirt") || input.includes("product")) {
+    reply = `<b>Check these out 👗:</b><br>
+      <img src="https://via.placeholder.com/150" width="150"><br>
+      <button onclick="alert('Buy Now Clicked')">Buy Now</button>`;
+  } 
+  else if (input.includes("agent") || input.includes("help")) {
+    reply = "Sure! 💬 Connecting you to a customer care agent now...";
+  }
+
+  appendMessage(reply, 'bot');
+}
